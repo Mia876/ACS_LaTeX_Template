@@ -1,0 +1,53 @@
+\input{Preamble/Preamble}
+\begin{document}
+\begin{sloppypar}
+
+    % \input{FrontMatter/TitlePage.tex}
+    \input{FrontMatter/TitlePage-Dissertation.tex}
+
+    % We're using separate files for each main section
+    % Please see the subdirectories Body/.. for the files.
+
+    \input{FrontMatter/Abstract}
+    \newpage
+    \input{FrontMatter/Abbreviations}
+
+    % Set Roman numbering and exclude from counting
+    \pagenumbering{roman}
+    \setcounter{secnumdepth}{0}
+    \setcounter{tocdepth}{2}
+
+    \newpage
+    \tableofcontents
+    \clearpage
+    % \listoffigures
+    % \clearpage
+    % \listoftables
+    % \listofequations
+    % \clearpages
+
+    % Set arabic, restart the counter, and set back to allow subsubsection
+    \pagenumbering{arabic}
+    \setcounter{secnumdepth}{3}
+    \setcounter{page}{1}
+
+    \newpage
+    \input{Body/Introduction}
+    \newpage
+    \input{Body/LiteratureReview}
+    \newpage
+    \input{Body/Methodology}
+    \newpage
+    \input{Body/Results}
+    \newpage
+    \input{Body/Discussion}
+    \newpage
+    \printbibliography
+
+    % \input{Body/Appendix}
+    \appendix
+    % \input{Body/appendix/phase_a.tex}
+    % \input{Body/appendix/Results.tex}
+
+\end{sloppypar}
+\end{document}

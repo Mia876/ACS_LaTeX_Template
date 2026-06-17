@@ -1,0 +1,93 @@
+\documentclass[onecolumn, a4paper, 11pt, titlepage]{article}
+\renewcommand{\baselinestretch}{1.2}
+% \bibliographystyle{IEEEtran} % Remove this - biblatex handles it
+\usepackage[none]{hyphenat}
+\usepackage{a4wide}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{lscape}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\numberwithin{figure}{section}
+\usepackage[nottoc,numbib]{tocbibind}
+\makeatletter
+\renewcommand*\l@table{\@dottedtocline{3}{2em}{4.5em}}
+\makeatother
+% \makeatletter
+% \@addtoreset{table}{section}
+% \makeatother
+% \renewcommand\thetable{\arabic{\thesection}-\arabic{table}}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{flafter}
+\usepackage{placeins}
+% \usepackage{cite} % Remove this - biblatex handles it
+
+% Add biblatex configuration
+\usepackage[backend=bibtex, style=numeric, sorting=none]{biblatex}
+\addbibresource{Bibliography/References.bib} % <<< IMPORTANT: Replace References.bib with your actual .bib file name
+
+% Environment for aside notes to the professor (more subtle version)
+% \newenvironment{professornote}{%
+%     \par\addvspace{\medskipamount} % Ensure space before, handles existing space better
+%     \noindent % Prevent paragraph indentation for the note block itself
+%     \begingroup % Keep changes local to this environment
+%     \color{Gray}% Changed color to Gray
+
+%     \par\nopagebreak\kern.5ex % Small space, try to keep title and content together
+%     \begin{quote}\small % Removed \itshape
+%         }{%
+%     \end{quote}\par\nopagebreak % End indentation
+%     \kern.5ex % Small space before bottom rule
+%     \par\endgroup % End local changes
+%     \addvspace{\medskipamount} % Ensure space after
+% }
+
+%-------------------------------------------------------------------------------
+
+\newcommand{\micro}{\textmu}
+\newcommand{\Ohm}{\Omega}
+
+\newcommand{\etal}       {\emph{et~al.}}
+\newcommand{\ie}         {i.e.}
+\newcommand{\bookcite}[2]{\cite{#1}~pg.~#2} % This \cite will now be the biblatex version
+%-------------------------------------------------------------------------------
+
+% \newcounter{author} % Comment out or remove - conflicts with biblatex
+% \renewcommand{\theauthor}{\stepcounter{author}\raisebox{1ex}{\small\fnsymbol{author}}} % Comment out or remove - conflicts with biblatex
+%-------------------------------------------------------------------------------
+
+\renewcommand{\today}{%
+    \number\day\space%
+    \ifcase\month%
+    \or January%
+    \or February%
+    \or March%
+    \or April%
+    \or May%
+    \or June%
+    \or July%
+    \or August%
+    \or September%
+    \or October%
+    \or November%
+    \or December%
+    \fi%
+    \space\number\year%
+}
+%-------------------------------------------------------------------------------
+
+\input{Preamble/TablesAndFigures}
+\input{Preamble/Listings}
+\input{Preamble/HyperRef}
+%-------------------------------------------------------------------------------
+
+
+\usepackage{parskip}
+\usepackage{nomencl}
+\usepackage{pdfpages}
